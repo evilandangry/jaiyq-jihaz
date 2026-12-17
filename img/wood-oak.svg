@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<filter id="g" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.006 0.16" numOctaves="4" seed="11" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.55" result="lines"/>
+  <feFlood flood-color="#9B7148"/><feComposite in2="lines" operator="in" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.002 0.03" numOctaves="2" seed="14" result="m"/>
+  <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -0.55" result="patch"/>
+  <feFlood flood-color="#E0C29E"/><feComposite in2="patch" operator="in" result="l"/>
+  <feMerge><feMergeNode in="l"/><feMergeNode in="d"/></feMerge>
+</filter>
+<rect width="100%" height="100%" fill="#C9A27A"/>
+<rect width="100%" height="100%" filter="url(#g)" opacity=".85"/>
+</svg>

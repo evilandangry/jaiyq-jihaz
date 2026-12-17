@@ -5,10 +5,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const name = f("fName"), phone = f("fPhone"), email = f("fEmail"), topic = f("fTopic"), msg = f("fMsg"), agree = f("fAgree");
 
   // Тіркелген пайдаланушының деректерін автоматты толтыру
-  // ?topic=guitar — гитара бөлімінен келгенде тақырыпты автоматты таңдау
+  // ?topic=instrument — аспаптар бөлімінен келгенде тақырыпты автоматты таңдау
   const t = new URLSearchParams(location.search).get("topic");
-  if (t === "guitar") topic.value = "Гитара жөндеу немесе баптау";
-  if (t === "guitar-custom") topic.value = "Жеке гитара жасату";
+  if (t === "instrument") topic.value = "Аспап жөндеу немесе баптау";
+  if (t === "instrument-custom") topic.value = "Жеке аспап жасату";
 
   const user = Auth.current();
   if (user) { name.value = user.name; email.value = user.email; phone.value = user.phone; }

@@ -20,19 +20,22 @@ const PRODUCTS = [
   { id: 13, name: "«Тұлпар» мүсіні",            category: "carving", style: "",         material: "walnut", price: 48000,  img: px(36590087), desc: "Қолдан ойылған жылқы мүсіні, қазақ ою-өрнегі. Биіктігі 30 см." },
   { id: 14, name: "Ою-өрнекті ақ жылқы",        category: "carving", style: "",         material: "linden", price: 36000,  img: px(36076202), desc: "Липа ағашынан, геометриялық ою. Өңделмеген табиғи бет. Биіктігі 25 см." },
   { id: 15, name: "«Бүркіт» мүсіні",            category: "carving", style: "",         material: "walnut", price: 65000,  img: px(34042007), desc: "Қанатын жайған бүркіт, әр қауырсыны қолмен ойылған. Биіктігі 35 см." },
-  { id: 16, name: "Қолдан жасалған электрогитара", category: "guitars", style: "",       material: "mahogany", price: 420000, img: px(16550519), desc: "Жартылай қуыс корпус, қызыл ағаш, жеке тапсырыс бойынша. Жасау мерзімі 2–3 ай." },
-  { id: 17, name: "Акустикалық гитара «Дала»",   category: "guitars", style: "",         material: "spruce", price: 350000, img: px(7558112),  desc: "Шырша беті, қызыл ағаш бүйірлері. Әр гитара жеке бапталады." }
+  { id: 16, name: "Қолдан жасалған электрогитара", category: "instruments", style: "",       material: "mahogany", price: 420000, img: px(16550519), desc: "Жартылай қуыс корпус, қызыл ағаш, жеке тапсырыс бойынша. Жасау мерзімі 2–3 ай." },
+  { id: 17, name: "Акустикалық гитара «Дала»",   category: "instruments", style: "",         material: "spruce", price: 350000, img: px(7558112),  desc: "Шырша беті, қызыл ағаш бүйірлері. Әр гитара жеке бапталады." },
+  { id: 18, name: "«Сарыарқа» домбырасы",       category: "instruments", style: "",  material: "spruce", price: 165000, img: px(30472395), desc: "Шырша қақпақ, жаңғақ ою-өрнегі инкрустациясы, 14 перде. Концертке арналған." },
+  { id: 19, name: "Ою-өрнекті домбыра",          category: "instruments", style: "",  material: "pine",   price: 128000, img: px(29430356), desc: "Қарағай қақпақ, күйдіріп салынған қазақ ою-өрнегі. Үйде ойнауға және сыйлыққа." },
+  { id: 20, name: "«Ақжелең» домбырасы",         category: "instruments", style: "",  material: "linden", price: 98000,  img: px(29430293), desc: "Ақшыл липа шанағы, қара мойын, күміс түсті өрнек. Бастаушыларға." }
 ];
 
-const CATEGORIES = { living: "Қонақ бөлме", bedroom: "Жатын бөлме", kitchen: "Ас үй", office: "Кеңсе", carving: "Ағаш мүсіндер", guitars: "Гитаралар" };
+const CATEGORIES = { living: "Қонақ бөлме", bedroom: "Жатын бөлме", kitchen: "Ас үй", office: "Кеңсе", carving: "Ағаш мүсіндер", instruments: "Музыкалық аспаптар" };
 const STYLES     = { scandi: "Скандинавиялық", minimal: "Минимализм", classic: "Классика", rustic: "Рустик", loft: "Лофт" };
 const MATERIALS  = { oak: "Емен", walnut: "Жаңғақ", pine: "Қарағай", ldsp: "ЛДСП", linden: "Липа", mahogany: "Қызыл ағаш", spruce: "Шырша" };
 
 // Сайттағы беттер (жалпы іздеу үшін)
 const PAGES = [
   { title: "Басты бет",        url: "index.html",   text: "жиһаз өндірісі Орал жеке тапсырыс" },
-  { title: "Каталог",          url: "catalog.html", text: "диван төсек шкаф үстел орындық сөре комод мүсін гитара каталог баға" },
-  { title: "Гитара шеберханасы", url: "index.html#guitar", text: "гитара жөндеу баптау лютье перде жеке гитара" },
+  { title: "Каталог",          url: "catalog.html", text: "диван төсек шкаф үстел орындық сөре комод мүсін домбыра гитара аспап каталог баға" },
+  { title: "Аспаптар шеберханасы", url: "index.html#instruments", text: "домбыра гитара қобыз шертер жетіген жөндеу баптау перде жеке аспап" },
   { title: "Жеке тапсырыс",    url: "custom.html",  text: "калькулятор өлшем материал баға есептеу тапсырыс" },
   { title: "Біз туралы",       url: "about.html",   text: "компания цех тарих шеберлер сапа кепілдік" },
   { title: "Байланыс",         url: "contact.html", text: "телефон мекенжай хабарлама кері байланыс" }

@@ -399,3 +399,115 @@ mark { background: #F1D7B3; color: inherit; border-radius: 3px; }
   .panel { padding: 22px; }
   .modal-content { padding: 24px; }
 }
+
+/* =====================================================================
+   Сипат: ағаш текстурасы, жылдық сақиналар, анимациялар
+   ===================================================================== */
+
+/* Қағаз тәрізді жұқа дән (бүкіл бетке) */
+body::before { content: ""; position: fixed; inset: 0; z-index: 999; pointer-events: none; background: url(../img/noise.svg); opacity: .32; mix-blend-mode: multiply; }
+
+/* Қараңғы бөлімдер — жаңғақ ағашы */
+.section.dark, .site-footer, .marquee { background: #241811 url(../img/wood-dark.svg) center / cover; position: relative; isolation: isolate; }
+.section.dark::before, .site-footer::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(26, 17, 11, .55), rgba(26, 17, 11, .78)); }
+
+/* Ағаш үлгілері (swatch) */
+.swatch { display: inline-block; width: 28px; height: 28px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.15); background-size: cover; }
+.sw-walnut { background-image: url(../img/wood-walnut.svg); }
+.sw-oak { background-image: url(../img/wood-oak.svg); }
+.sw-pine { background-image: url(../img/wood-pine.svg); }
+.sw-ldsp { background-image: url(../img/wood-ldsp.svg); }
+
+/* Ұсталық сызғыш — әр бөлім белгісінің алдында */
+.eyebrow { display: flex; align-items: center; gap: 12px; }
+.eyebrow::before { content: ""; width: 44px; height: 9px; flex: none; border-bottom: 1.5px solid currentColor;
+  background: repeating-linear-gradient(90deg, currentColor 0 1.5px, transparent 1.5px 11px) bottom left / 100% 5px no-repeat,
+              repeating-linear-gradient(90deg, currentColor 0 1.5px, transparent 1.5px 22px) bottom left / 100% 9px no-repeat; opacity: .8; }
+
+/* Жылдық сақиналар */
+.rings { fill: none; stroke: var(--accent); stroke-width: 1.1; }
+.rings .crack { stroke-width: 1.4; }
+.rings path { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.4s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(var(--i, 22) * 55ms); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.hero-media .rings { position: absolute; width: 300px; height: 300px; right: -90px; top: -90px; z-index: 0; opacity: .55; animation: spin 120s linear infinite; }
+.hero-media img { position: relative; z-index: 1; }
+.hero-badge { z-index: 2; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.page-head { position: relative; overflow: hidden; }
+.page-head .rings { position: absolute; right: -60px; top: -40px; width: 360px; height: 360px; opacity: .22; pointer-events: none; }
+.footer-rings .rings { position: absolute; right: -120px; bottom: -160px; width: 520px; height: 520px; stroke: #D9A57C; opacity: .12; z-index: -1; pointer-events: none; }
+.site-footer { overflow: hidden; }
+
+/* Hero тақырыбы — сөздер кезекпен көтеріледі */
+h1.split em { font-style: italic; font-weight: 500; color: var(--accent); }
+h1.split .w { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(4px); }
+h1.split.go .w { animation: word .9s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(var(--i) * 90ms + 150ms); }
+@keyframes word { to { opacity: 1; transform: none; filter: none; } }
+.hero-text .eyebrow, .hero-text .lead, .hero-actions, .stats { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-text .lead { animation-delay: .55s; } .hero-actions { animation-delay: .7s; } .stats { animation-delay: .85s; }
+.hero-media { animation: uncover 1.3s cubic-bezier(.7, 0, .2, 1) both .1s; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes uncover { from { clip-path: inset(100% 0 0 0 round 22px); } to { clip-path: inset(-120px -120px -20px -120px round 22px); } }
+
+/* Жүгіртпе жол */
+.marquee { overflow: hidden; padding: 22px 0; color: #F1E6D6; border-block: 1px solid rgba(255,255,255,.08); }
+.marquee-track { display: flex; gap: 36px; width: max-content; animation: marquee 38s linear infinite; font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 2.6vw, 2.1rem); white-space: nowrap; align-items: center; }
+.marquee-track i { font-style: normal; font-size: .9rem; color: #D9A57C; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Айналдырғанда көріну */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+.cat-tile.reveal img, .guitar > img.reveal, .about-grid > img.reveal, .process figure.reveal img { clip-path: inset(0 0 100% 0); transition: clip-path 1.1s cubic-bezier(.7, 0, .2, 1) var(--d, 0ms), transform .6s ease; }
+.cat-tile.reveal.in img, .process figure.reveal.in img { clip-path: inset(0); }
+.guitar > img.reveal, .about-grid > img.reveal { opacity: 1; transform: none; }
+.guitar > img.reveal.in, .about-grid > img.reveal.in { clip-path: inset(0 round 22px); }
+
+/* Санат плиткасы — жебе сырғиды */
+.cat-tile span { display: flex; align-items: center; gap: 10px; transition: gap .3s; }
+.cat-tile span::after { content: "→"; font-family: var(--sans); font-size: 1rem; opacity: 0; transform: translateX(-6px); transition: .3s; }
+.cat-tile:hover span::after { opacity: 1; transform: none; }
+
+/* Стильдер — ағаш үлгісімен */
+.styles a { position: relative; }
+.styles .swatch { width: 34px; height: 34px; border-radius: 8px; margin-bottom: 10px; transition: transform .3s; }
+.styles a:hover .swatch { transform: rotate(-6deg) scale(1.08); }
+
+/* Баға тізімі — нүктелі сызық */
+.price-list li span { flex: 1; display: flex; gap: 10px; }
+.price-list li span::after { content: ""; flex: 1; border-bottom: 1.5px dotted #BFB09C; transform: translateY(-5px); }
+.price-list li { border-bottom: 0; padding: 10px 0; }
+
+/* Калькулятордағы материал үлгілері */
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.sw-opt input { position: absolute; opacity: 0; }
+.sw-opt span { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; background: #fff; font-weight: 600; font-size: .92rem; transition: border-color .15s; }
+.sw-opt .swatch { width: 100%; height: 54px; border-radius: 8px; margin-bottom: 8px; }
+.sw-opt small { font-weight: 400; color: var(--muted); font-size: .78rem; }
+.sw-opt input:checked + span { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.sw-opt input:focus-visible + span { outline: 3px solid rgba(168, 97, 57, .35); }
+
+/* Батырма — ағаш жылтыры өтеді */
+.btn { position: relative; overflow: hidden; }
+.btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 240, 220, .25) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s; }
+.btn:hover::after { transform: translateX(120%); }
+
+/* Өнім карточкасы — суреттің үстінен «Толығырақ» */
+.card-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(30, 20, 12, .35)); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.card:hover .card-img::after { opacity: 1; }
+
+@media (max-width: 880px) {
+  .hero-media .rings { width: 200px; height: 200px; right: -50px; top: -60px; }
+  .swatches { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Қозғалысты азайтуды қалайтындарға */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rings path { stroke-dashoffset: 0; }
+  h1.split .w { opacity: 1; transform: none; filter: none; }
+  .hero-media { clip-path: none; }
+}
+/* ТҮЗЕТУ №6: hero-дағы сақиналар бетті көлденең кеңейтпеуі үшін */
+.hero { overflow-x: clip; }

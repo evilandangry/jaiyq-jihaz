@@ -156,3 +156,58 @@ document.addEventListener("DOMContentLoaded", () => {
   const y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 });
+
+// ===== Анимациялар: сөзбен шығатын тақырып, айналдырғанда көріну =====
+document.addEventListener("DOMContentLoaded", () => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Hero тақырыбын сөздерге бөліп, кезекпен шығару
+  document.querySelectorAll("h1.split").forEach(h => {
+    let i = 0;
+    const wrap = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
+            const s = document.createElement("span");
+            s.className = "w";
+            s.style.setProperty("--i", i++);
+            s.textContent = part;
+            frag.appendChild(s);
+          });
+          node.replaceChild(frag, n);
+        } else wrap(n);
+      });
+    };
+    wrap(h);
+    requestAnimationFrame(() => h.classList.add("go"));
+  });
+
+  if (reduce || !("IntersectionObserver" in window)) return;
+
+  // Айналдырғанда пайда болатын элементтер; тордағыларға кезек кідірісі
+  const groups = [".section-head", ".cat-tile", ".feature", ".steps li", ".process figure", ".styles a",
+                  ".price-list li", ".timeline li", ".member", ".about-grid > img", ".guitar > img", ".video-wrap video", ".slider"];
+  const items = document.querySelectorAll(groups.join(","));
+  items.forEach(el => {
+    const sibs = [...el.parentElement.children];
+    el.style.setProperty("--d", (sibs.indexOf(el) % 6) * 70 + "ms");
+    el.classList.add("reveal");
+  });
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  items.forEach(el => io.observe(el));
+
+  // Каталог карточкалары JS арқылы салынады — оларды да бақылау
+  const grids = document.querySelectorAll("#productGrid, #popular");
+  grids.forEach(g => new MutationObserver(() => {
+    g.querySelectorAll(".card:not(.reveal)").forEach((c, k) => {
+      c.style.setProperty("--d", (k % 4) * 70 + "ms");
+      c.classList.add("reveal");
+      io.observe(c);
+    });
+  }).observe(g, { childList: true }));
+  grids.forEach(g => g.querySelectorAll(".card").forEach(c => { c.classList.add("reveal"); io.observe(c); }));
+});

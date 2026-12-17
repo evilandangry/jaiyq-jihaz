@@ -7,7 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const form = document.getElementById("calcForm");
   const w = document.getElementById("cWidth"), h = document.getElementById("cHeight"), d = document.getElementById("cDepth");
-  const mat = document.getElementById("cMaterial");
+  // Материал — ағаш үлгілері (radio)
+  const mat = { get value() { return form.querySelector('input[name="material"]:checked').value; } };
   const totalEl = document.getElementById("total"), list = document.getElementById("breakdown"), daysEl = document.getElementById("days");
   let lastCalc = null;
 
@@ -29,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const total = body + opts.reduce((s, o) => s + o.price, 0);
     const days = Math.min(30, 10 + Math.round(area * 4) + (mat.value === "walnut" ? 5 : 0));
 
-    list.innerHTML = `<li><span>${NAMES[type]}, ${mat.options[mat.selectedIndex].text.split(" (")[0]}</span><b>${formatPrice(body)}</b></li>` +
+    list.innerHTML = `<li><span>${NAMES[type]}, ${MATERIALS[mat.value]}</span><b>${formatPrice(body)}</b></li>` +
       opts.map(o => `<li><span>${escapeHTML(o.name)}</span><b>${o.price ? formatPrice(o.price) : "тегін"}</b></li>`).join("") +
       `<li><span>Өлшемі</span><b>${w.value}×${h.value}×${d.value} см</b></li>`;
     totalEl.textContent = formatPrice(total);
