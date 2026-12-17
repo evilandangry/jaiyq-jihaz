@@ -613,20 +613,19 @@ h1.split.go .w { animation: word .9s cubic-bezier(.2, .7, .2, 1) forwards; anima
 .season-chip { border-color: var(--pine); color: var(--pine); }
 .season-chip.active { background: var(--pine) !important; border-color: var(--pine); color: #fff; }
 
-/* Гирлянда */
-.garland { position: absolute; left: 0; right: 0; bottom: -18px; height: 22px; pointer-events: none; z-index: 2;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='22' preserveAspectRatio='none'%3E%3Cpath d='M0 2 Q20 13 40 2 T80 2 T120 2 T160 2 T200 2 T240 2' stroke='%233B2A1E' stroke-width='1.2' fill='none'/%3E%3C/svg%3E") repeat-x top / 240px 22px; }
-.garland i { position: absolute; width: 7px; height: 11px; border-radius: 50% 50% 45% 45%; margin-left: -3.5px; background: var(--c); box-shadow: 0 0 8px 2px var(--c); animation: twinkle 1.8s ease-in-out infinite alternate; }
-.garland i::before { content: ""; position: absolute; top: -3px; left: 1.5px; width: 4px; height: 4px; border-radius: 1px; background: #3B2A1E; }
-@keyframes twinkle { from { opacity: .35; box-shadow: 0 0 2px 0 var(--c); } to { opacity: 1; box-shadow: 0 0 10px 3px var(--c); } }
+/* Гирлянда — бір SVG: сым + шамдар */
+.garland { position: absolute; left: 0; top: 100%; margin-top: -3px; pointer-events: none; z-index: 2; overflow: visible; }
+.garland .bulb ellipse { filter: drop-shadow(0 0 4px var(--c)); animation: twinkle 1.8s ease-in-out infinite alternate; animation-delay: inherit; }
+@keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
 
-/* Ілулі ойыншықтар */
-.bauble { position: absolute; top: 0; width: 2px; height: var(--len); background: rgba(80, 55, 35, .55); transform-origin: top center; animation: swing 4s ease-in-out infinite alternate; z-index: 3; pointer-events: none; }
-.bauble i { position: absolute; left: 50%; top: 100%; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%;
+/* Ілулі ойыншықтар — жіп гирлянда сымынан басталады */
+.bauble { position: absolute; top: -1px; width: 1.5px; margin-left: -.75px; height: var(--len); background: rgba(70, 48, 30, .7); transform-origin: top center; animation: swing 4s ease-in-out infinite alternate; z-index: 3; pointer-events: none; }
+.bauble::before { content: ""; position: absolute; top: -3px; left: -2.25px; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid #3B2A1E; box-sizing: border-box; }
+.bauble i { position: absolute; left: 50%; top: 100%; width: 26px; height: 26px; margin-left: -13px; margin-top: 4px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.85) 0 3px, transparent 4px), radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--c) 70%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 60%, #000)); box-shadow: 0 6px 14px -4px rgba(0,0,0,.35); }
 .bauble i::before { content: ""; position: absolute; top: -5px; left: 9px; width: 8px; height: 6px; border-radius: 2px; background: linear-gradient(90deg, #B08A3C, #F0D58C, #B08A3C); }
-@keyframes swing { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
-.hero-media .bauble { top: -28px; }
+@keyframes swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.hero { position: relative; }
 
 /* Қар қалпағы */
 .snowcap { position: absolute; left: 0; right: 0; top: -9px; height: 16px; z-index: 3; pointer-events: none;
@@ -645,7 +644,6 @@ h1.split.go .w { animation: word .9s cubic-bezier(.2, .7, .2, 1) forwards; anima
 @media (max-width: 880px) {
   .ny-grid { grid-template-columns: 1fr; gap: 36px; }
   .season-pill { font-size: .8rem; }
-  .garland i:nth-child(2n) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .snow { display: none; }
@@ -660,3 +658,5 @@ h1.split.go .w { animation: word .9s cubic-bezier(.2, .7, .2, 1) forwards; anima
 .season-pill b { white-space: nowrap; }
 .marquee .snowcap { top: -3px; }
 .site-footer .snowcap { top: -2px; }
+/* Тар экранда ойыншықтар мәтінді жауып қалмауы үшін — тек гирлянда қалады */
+@media (max-width: 880px) { .bauble { display: none; } }

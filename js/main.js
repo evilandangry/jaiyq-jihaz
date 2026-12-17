@@ -216,35 +216,60 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 1. Тақырыпша астындағы гирлянда
+  // 1. Тақырыпша астындағы гирлянда — бір тұтас сым, шамдар сымның ең төменгі нүктесіне ілінеді
+  // ТҮЗЕТУ №9: бұрын сым мен шамдар бөлек салынып, шамдар ауада қалқып тұрды
   const header = document.querySelector(".site-header");
-  if (header) {
-    const g = document.createElement("div");
-    g.className = "garland";
-    g.setAttribute("aria-hidden", "true");
+  const SAG = 12;          // сымның салбырауы, px
+  const anchorsAt = [];    // сымның бекітілген нүктелері (ойыншықтарды ілу үшін)
+  function drawGarland() {
+    if (!header) return;
+    header.querySelector(".garland")?.remove();
+    const w = document.documentElement.clientWidth;
+    const step = w < 600 ? 64 : 84;
+    const n = Math.ceil(w / step) + 1;
     const colors = ["#E8B04A", "#C8453A", "#5E9A6B", "#F3E6CF"];
-    const n = Math.max(14, Math.round(window.innerWidth / 46));
+    let d = "M0 2", bulbs = "";
+    anchorsAt.length = 0;
     for (let i = 0; i < n; i++) {
-      const b = document.createElement("i");
-      const x = (i + 0.5) / n;
-      b.style.left = (x * 100) + "%";
-      // сымның салбырап тұруы — синус бойынша
-      b.style.top = (2 + Math.abs(Math.sin(x * Math.PI * 6)) * 9) + "px";
-      b.style.setProperty("--c", colors[i % colors.length]);
-      b.style.animationDelay = (i % 4) * 0.45 + "s";
-      g.appendChild(b);
+      const x0 = i * step, x1 = x0 + step, mid = x0 + step / 2;
+      d += ` Q${mid} ${2 + SAG * 2} ${x1} 2`;
+      anchorsAt.push(x1);
+      // Квадраттық қисықтың ортасы — y = 2 + SAG (дәл сымның үстінде)
+      const y = 2 + SAG;
+      const c = colors[i % colors.length];
+      bulbs += `<g class="bulb" style="--c:${c};animation-delay:${(i % 4) * 0.45}s" transform="translate(${mid} ${y})">
+        <rect x="-2.5" y="-1" width="5" height="4" rx="1" fill="#3B2A1E"/>
+        <ellipse cx="0" cy="8" rx="4" ry="6" fill="${c}"/></g>`;
     }
-    header.appendChild(g);
+    const svg = `<svg class="garland" aria-hidden="true" width="${w}" height="${2 + SAG + 18}" viewBox="0 0 ${w} ${2 + SAG + 18}">
+      <path d="${d}" fill="none" stroke="#3B2A1E" stroke-width="1.3"/>${bulbs}</svg>`;
+    header.insertAdjacentHTML("beforeend", svg);
   }
+  drawGarland();
+  let gt; addEventListener("resize", () => { clearTimeout(gt); gt = setTimeout(() => { drawGarland(); hangHero(); }, 200); });
 
-  // 2. Ілулі шырша ойыншықтары (hero мен бет тақырыбында)
+  // 2. Ілулі ойыншықтар: жіптің басы гирлянда сымының бекітілген нүктесінде
   const bauble = (left, len, color, delay) =>
-    `<span class="bauble" style="left:${left};--len:${len}px;--c:${color};animation-delay:${delay}s"><i></i></span>`;
-  const heroMedia = document.querySelector(".hero-media");
-  if (heroMedia) heroMedia.insertAdjacentHTML("beforeend",
-    bauble("12%", 34, "#C8453A", 0) + bauble("30%", 58, "#E8B04A", .6) + bauble("82%", 26, "#5E9A6B", 1.1));
-  document.querySelectorAll(".page-head").forEach(h => h.insertAdjacentHTML("beforeend",
-    bauble("72%", 40, "#C8453A", .3) + bauble("84%", 70, "#E8B04A", .9) + bauble("93%", 30, "#5E9A6B", 0)));
+    `<span class="bauble" style="left:${left}px;--len:${len}px;--c:${color};animation-delay:${delay}s"><i></i></span>`;
+  function hangHero() {
+    const hero = document.querySelector(".hero");
+    if (!hero || !anchorsAt.length) return;
+    hero.querySelectorAll(".bauble").forEach(b => b.remove());
+    const w = document.documentElement.clientWidth;
+    // гирляндадағы бекіту нүктелерінен экранның оң жағындағы үшеуін таңдаймыз
+    const picks = anchorsAt.filter(x => x > w * 0.5 && x < w - 30);
+    const sel = [picks[0], picks[Math.floor(picks.length / 2)], picks[picks.length - 1]].filter(Boolean);
+    const lens = [70, 130, 46], cols = ["#C8453A", "#E8B04A", "#5E9A6B"];
+    hero.insertAdjacentHTML("afterbegin", sel.map((x, k) => bauble(x, lens[k], cols[k], k * .5)).join(""));
+  }
+  hangHero();
+  // Ішкі беттердің тақырыбында да — сол бекіту нүктелерінен
+  document.querySelectorAll(".page-head").forEach(h => {
+    const w = document.documentElement.clientWidth;
+    const picks = anchorsAt.filter(x => x > w * 0.62 && x < w - 30);
+    const sel = [picks[0], picks[Math.floor(picks.length / 2)], picks[picks.length - 1]].filter(Boolean);
+    h.insertAdjacentHTML("beforeend", sel.map((x, k) => bauble(x, [44, 86, 30][k], ["#C8453A", "#E8B04A", "#5E9A6B"][k], k * .4)).join(""));
+  });
 
   // 3. Қардың қалпағы — жүгірткі жол мен төменгі бөлімнің үстінде
   document.querySelectorAll(".marquee, .site-footer").forEach(el => {
