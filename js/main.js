@@ -1,0 +1,158 @@
+// Жайық Жиһаз — барлық беттерге ортақ скрипт
+
+function toast(message) {
+  const old = document.querySelector(".toast");
+  if (old) old.remove();
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.setAttribute("role", "status");
+  t.textContent = message;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2600);
+}
+
+// Таңдаулылар: әр пайдаланушыға (немесе қонаққа) бөлек
+function favKey() {
+  const u = Auth.current();
+  return "favorites_" + (u ? u.email : "guest");
+}
+function getFavorites() { return Store.get(favKey(), []); }
+function toggleFavorite(id) {
+  const favs = getFavorites();
+  const i = favs.indexOf(id);
+  if (i === -1) favs.push(id); else favs.splice(i, 1);
+  Store.set(favKey(), favs);
+  updateFavBadge();
+  return i === -1;
+}
+// ТҮЗЕТУ №4: қонақ ретінде қосқан таңдаулылар кіргеннен кейін жоғалмауы керек
+function mergeGuestFavorites(email) {
+  const guest = Store.get("favorites_guest", []);
+  if (!guest.length) return;
+  const mine = Store.get("favorites_" + email, []);
+  Store.set("favorites_" + email, [...new Set([...mine, ...guest])]);
+  Store.remove("favorites_guest");
+}
+function updateFavBadge() {
+  const badge = document.getElementById("favCount");
+  if (!badge) return;
+  const n = getFavorites().length;
+  badge.textContent = n;
+  badge.classList.toggle("hidden", n === 0);
+}
+
+// Тақырыпшадағы пайдаланушы күйі
+function renderUserState() {
+  const box = document.getElementById("userBox");
+  if (!box) return;
+  const user = Auth.current();
+  box.textContent = "";
+  const a = document.createElement("a");
+  a.className = "icon-btn";
+  if (user) {
+    a.href = "account.html";
+    a.title = "Жеке кабинет";
+    a.innerHTML = icon("user");
+    const name = document.createElement("span");
+    name.className = "user-chip";
+    name.textContent = user.name.split(" ")[0]; // textContent — XSS қаупінсіз
+    a.appendChild(name);
+  } else {
+    a.href = "auth.html";
+    a.innerHTML = icon("user") + '<span class="user-chip">Кіру</span>';
+  }
+  box.appendChild(a);
+}
+
+// Жалпы іздеу (тақырыпшадағы іздеу батырмасы)
+function highlight(text, q) {
+  const safe = escapeHTML(text);
+  if (!q) return safe;
+  const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+  return safe.replace(re, "<mark>$1</mark>");
+}
+
+function openSearch() {
+  const panel = document.createElement("div");
+  panel.className = "search-panel";
+  panel.innerHTML = `
+    <div class="search-box" role="dialog" aria-modal="true" aria-label="Сайт бойынша іздеу">
+      <label for="globalSearch" class="sr-only">Іздеу</label>
+      <input id="globalSearch" type="search" placeholder="Мысалы: диван, емен, үстел..." autocomplete="off">
+      <ul class="search-results" id="searchResults"></ul>
+    </div>`;
+  document.body.appendChild(panel);
+  const input = panel.querySelector("input");
+  const list = panel.querySelector("#searchResults");
+  input.focus();
+
+  const close = () => { panel.remove(); document.removeEventListener("keydown", onKey); };
+  const onKey = e => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  panel.addEventListener("click", e => { if (e.target === panel) close(); });
+
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    list.innerHTML = "";
+    if (q.length < 2) return;
+    const products = PRODUCTS.filter(p =>
+      (p.name + " " + p.desc + " " + CATEGORIES[p.category] + " " + MATERIALS[p.material]).toLowerCase().includes(q));
+    const pages = PAGES.filter(p => (p.title + " " + p.text).toLowerCase().includes(q));
+    if (!products.length && !pages.length) {
+      list.innerHTML = '<li class="empty">Ештеңе табылмады</li>';
+      return;
+    }
+    products.slice(0, 6).forEach(p => {
+      list.insertAdjacentHTML("beforeend",
+        `<li><a href="catalog.html?id=${p.id}"><img src="${p.img}" alt=""><span>${highlight(p.name, q)}<small>${CATEGORIES[p.category]} · ${formatPrice(p.price)}</small></span></a></li>`);
+    });
+    pages.forEach(p => {
+      list.insertAdjacentHTML("beforeend",
+        `<li><a href="${p.url}">${icon("file", "res-ico")}<span>${highlight(p.title, q)}<small>Сайт беті</small></span></a></li>`);
+    });
+  });
+
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter" && input.value.trim()) {
+      location.href = "catalog.html?q=" + encodeURIComponent(input.value.trim());
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Мобильді мәзір
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open);
+      toggle.innerHTML = icon(open ? "x" : "menu");
+    });
+  }
+
+  // Белсенді бет сілтемесі
+  const page = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".nav a").forEach(a => {
+    if (a.getAttribute("href") === page) a.classList.add("active");
+  });
+
+  // Іздеу
+  const sBtn = document.getElementById("searchBtn");
+  if (sBtn) sBtn.addEventListener("click", openSearch);
+
+  renderUserState();
+  updateFavBadge();
+
+  // Жоғары қайту батырмасы
+  const top = document.createElement("button");
+  top.className = "to-top";
+  top.setAttribute("aria-label", "Жоғары қайту");
+  top.innerHTML = icon("arrow-up");
+  document.body.appendChild(top);
+  top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  window.addEventListener("scroll", () => top.classList.toggle("show", window.scrollY > 500), { passive: true });
+
+  const y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
+});
