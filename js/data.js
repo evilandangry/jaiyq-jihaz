@@ -29,7 +29,7 @@ const PRODUCTS = [
 
 const CATEGORIES = { living: "Қонақ бөлме", bedroom: "Жатын бөлме", kitchen: "Ас үй", office: "Кеңсе", carving: "Ағаш мүсіндер", instruments: "Музыкалық аспаптар" };
 const STYLES     = { scandi: "Скандинавиялық", minimal: "Минимализм", classic: "Классика", rustic: "Рустик", loft: "Лофт" };
-const MATERIALS  = { oak: "Емен", walnut: "Жаңғақ", pine: "Қарағай", ldsp: "ЛДСП", linden: "Липа", mahogany: "Қызыл ағаш", spruce: "Шырша" };
+const MATERIALS  = { oak: "Емен", walnut: "Жаңғақ", pine: "Қарағай", ldsp: "ЛДСП", linden: "Липа", mahogany: "Қызыл ағаш", spruce: "Шырша", maple: "Үйеңкі" };
 
 // Сайттағы беттер (жалпы іздеу үшін)
 const PAGES = [

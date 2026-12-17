@@ -511,3 +511,17 @@ h1.split.go .w { animation: word .9s cubic-bezier(.2, .7, .2, 1) forwards; anima
 }
 /* ТҮЗЕТУ №6: hero-дағы сақиналар бетті көлденең кеңейтпеуі үшін */
 .hero { overflow-x: clip; }
+
+/* ===== Жеке тапсырыс қойындылары ===== */
+.order-tabs { grid-template-columns: repeat(3, 1fr); max-width: 620px; margin: 0 0 28px; }
+.type-grid.five { grid-template-columns: repeat(5, 1fr); }
+.type-opt small { display: block; font-weight: 400; font-size: .76rem; color: var(--muted); }
+.swatches.three { grid-template-columns: repeat(3, 1fr); }
+.fs.muted { opacity: .45; }
+.fs.muted legend::after { content: " — электрогитарада жоқ"; font-weight: 400; color: var(--muted); }
+@media (max-width: 560px) {
+  .type-grid.five { grid-template-columns: repeat(3, 1fr); }
+  .swatches.three { grid-template-columns: repeat(3, 1fr); }
+  .swatches.three .sw-opt small { display: none; }
+  .order-tabs button { padding: 12px 4px; font-size: .9rem; }
+}
