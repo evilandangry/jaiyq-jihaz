@@ -575,3 +575,88 @@ h1.split.go .w { animation: word .9s cubic-bezier(.2, .7, .2, 1) forwards; anima
   .hero-media::before { inset: 16px -10px -12px 16px; }
   .summary::before { margin: -22px -22px 18px; }
 }
+
+/* =====================================================================
+   Жаңа жыл
+   ===================================================================== */
+:root { --pine: #1F3A2E; --berry: #C8453A; --gold: #E8B04A; }
+
+/* Hero-дағы маусымдық белгі */
+.season-pill { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 8px 16px 8px 10px; border-radius: 999px; background: var(--pine); color: #F3EBDD; text-decoration: none; font-size: .88rem; box-shadow: 0 8px 20px -10px rgba(31, 58, 46, .7); animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+.season-pill .ico { width: 18px; height: 18px; }
+.season-pill .ico:first-child { width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: var(--gold); color: var(--pine); }
+.season-pill b { color: var(--gold); }
+.season-pill:hover .ico:last-child { transform: translateX(3px); }
+.season-pill .ico:last-child { transition: transform .2s; }
+
+/* Hero бейджі — шырша ұсынысы */
+.hero-badge.season { text-decoration: none; background: var(--pine); padding: 10px 18px 10px 10px; }
+.hero-badge.season img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: url(../img/wood-oak.svg) center / cover; }
+.hero-badge.season b { color: #FFF4E2; }
+.hero-badge.season span { color: #C9D6C6; }
+.hero-badge.season:hover { transform: translateY(-2px); }
+.hero-badge { transition: transform .25s; }
+
+/* Шыршалар бөлімі — қарағай жасылы + жауған қар */
+.section.newyear { background: radial-gradient(120% 80% at 85% 0%, #2E5442 0%, var(--pine) 55%, #152920 100%); color: #DCE6DA; position: relative; overflow: hidden; isolation: isolate; }
+.newyear h2 { color: #FFF6E6; }
+.newyear .eyebrow { color: var(--gold); }
+.newyear .price-list li span::after { border-bottom-color: rgba(220, 230, 218, .3); }
+.newyear .price-list b { color: #FFF1D8; }
+.ny-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
+.ny-grid img { aspect-ratio: 4 / 4.2; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); }
+.snow { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .7;
+  background-image: radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 90px 120px, #fff 50%, transparent 51%),
+                    radial-gradient(2.5px 2.5px at 160px 60px, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 230px 180px, #fff 50%, transparent 51%);
+  background-size: 260px 220px; animation: snowbg 18s linear infinite; }
+@keyframes snowbg { to { background-position: 60px 660px, -40px 660px, 30px 660px, -60px 660px; } }
+.season-chip { border-color: var(--pine); color: var(--pine); }
+.season-chip.active { background: var(--pine) !important; border-color: var(--pine); color: #fff; }
+
+/* Гирлянда */
+.garland { position: absolute; left: 0; right: 0; bottom: -18px; height: 22px; pointer-events: none; z-index: 2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='22' preserveAspectRatio='none'%3E%3Cpath d='M0 2 Q20 13 40 2 T80 2 T120 2 T160 2 T200 2 T240 2' stroke='%233B2A1E' stroke-width='1.2' fill='none'/%3E%3C/svg%3E") repeat-x top / 240px 22px; }
+.garland i { position: absolute; width: 7px; height: 11px; border-radius: 50% 50% 45% 45%; margin-left: -3.5px; background: var(--c); box-shadow: 0 0 8px 2px var(--c); animation: twinkle 1.8s ease-in-out infinite alternate; }
+.garland i::before { content: ""; position: absolute; top: -3px; left: 1.5px; width: 4px; height: 4px; border-radius: 1px; background: #3B2A1E; }
+@keyframes twinkle { from { opacity: .35; box-shadow: 0 0 2px 0 var(--c); } to { opacity: 1; box-shadow: 0 0 10px 3px var(--c); } }
+
+/* Ілулі ойыншықтар */
+.bauble { position: absolute; top: 0; width: 2px; height: var(--len); background: rgba(80, 55, 35, .55); transform-origin: top center; animation: swing 4s ease-in-out infinite alternate; z-index: 3; pointer-events: none; }
+.bauble i { position: absolute; left: 50%; top: 100%; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.85) 0 3px, transparent 4px), radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--c) 70%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 60%, #000)); box-shadow: 0 6px 14px -4px rgba(0,0,0,.35); }
+.bauble i::before { content: ""; position: absolute; top: -5px; left: 9px; width: 8px; height: 6px; border-radius: 2px; background: linear-gradient(90deg, #B08A3C, #F0D58C, #B08A3C); }
+@keyframes swing { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.hero-media .bauble { top: -28px; }
+
+/* Қар қалпағы */
+.snowcap { position: absolute; left: 0; right: 0; top: -9px; height: 16px; z-index: 3; pointer-events: none;
+  background: radial-gradient(14px 9px at 14px 9px, #FBFBF8 98%, transparent) repeat-x 0 0 / 28px 16px,
+              radial-gradient(22px 11px at 22px 11px, #F2F4F2 98%, transparent) repeat-x 9px 2px / 44px 16px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .18)); }
+.site-footer .snowcap { top: -6px; }
+
+/* Жауған қар (canvas) */
+.snowfall { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+#snowBtn.off { opacity: .45; }
+#snowBtn.off .ico { stroke-dasharray: 3 3; }
+
+.ny-wish { color: var(--gold); font-weight: 600; margin-left: 6px; }
+
+@media (max-width: 880px) {
+  .ny-grid { grid-template-columns: 1fr; gap: 36px; }
+  .season-pill { font-size: .8rem; }
+  .garland i:nth-child(2n) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+}
+/* ТҮЗЕТУ №8: қар батырмасы қосылғанда телефондағы тақырыпша сыймай, бет кеңейді */
+@media (max-width: 560px) {
+  .header-row { gap: 8px; }
+  .header-actions { gap: 0; }
+  .icon-btn { min-width: 36px; height: 38px; padding: 0 7px; }
+  .logo { font-size: 1.15rem; }
+}
+.season-pill b { white-space: nowrap; }
+.marquee .snowcap { top: -3px; }
+.site-footer .snowcap { top: -2px; }

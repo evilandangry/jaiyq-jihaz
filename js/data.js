@@ -24,10 +24,15 @@ const PRODUCTS = [
   { id: 17, name: "Акустикалық гитара «Дала»",   category: "instruments", style: "",         material: "spruce", price: 350000, img: px(7558112),  desc: "Шырша беті, қызыл ағаш бүйірлері. Әр гитара жеке бапталады." },
   { id: 18, name: "«Сарыарқа» домбырасы",       category: "instruments", style: "",  material: "spruce", price: 165000, img: px(30472395), desc: "Шырша қақпақ, жаңғақ ою-өрнегі инкрустациясы, 14 перде. Концертке арналған." },
   { id: 19, name: "Ою-өрнекті домбыра",          category: "instruments", style: "",  material: "pine",   price: 128000, img: px(29430356), desc: "Қарағай қақпақ, күйдіріп салынған қазақ ою-өрнегі. Үйде ойнауға және сыйлыққа." },
-  { id: 20, name: "«Ақжелең» домбырасы",         category: "instruments", style: "",  material: "linden", price: 98000,  img: px(29430293), desc: "Ақшыл липа шанағы, қара мойын, күміс түсті өрнек. Бастаушыларға." }
+  { id: 20, name: "«Ақжелең» домбырасы",         category: "instruments", style: "",  material: "linden", price: 98000,  img: px(29430293), desc: "Ақшыл липа шанағы, қара мойын, күміс түсті өрнек. Бастаушыларға." },
+  { id: 21, name: "Тірі шырша, 1,8–2 м",         category: "trees", style: "", material: "spruce", price: 25000, img: px(14578367), desc: "Қолмен кесілген тірі шырша, тұғырымен. Фотода безендірілген күйі көрсетілген." },
+  { id: 22, name: "Тірі шырша, 1,2–1,5 м",       category: "trees", style: "", material: "spruce", price: 15000, img: px(3325719),  desc: "Пәтерге ыңғайлы шағын шырша. Үйге жеткізу — Орал бойынша тегін." },
+  { id: 23, name: "Қар себілген шырша",          category: "trees", style: "", material: "spruce", price: 38000, img: px(41415368), desc: "Бұтақтарына жасанды қар себілген шырша, 1,8 м. Жыл сайын қолдануға болады." },
+  { id: 24, name: "Ойылған ағаш шырша-декор",    category: "trees", style: "", material: "pine",   price: 9000,  img: px(5977621),  desc: "Қарағайдан ойылған үстел декоры, биіктігі 35 см. Жұлдызы бар жиынтық." },
+  { id: 25, name: "Бұтақтан жасалған шырша",     category: "trees", style: "", material: "linden", price: 22000, img: px(29790551), desc: "Табиғи бұтақтардан жиналған шырша, LED шамдары бар, биіктігі 1 м." }
 ];
 
-const CATEGORIES = { living: "Қонақ бөлме", bedroom: "Жатын бөлме", kitchen: "Ас үй", office: "Кеңсе", carving: "Ағаш мүсіндер", instruments: "Музыкалық аспаптар" };
+const CATEGORIES = { living: "Қонақ бөлме", bedroom: "Жатын бөлме", kitchen: "Ас үй", office: "Кеңсе", carving: "Ағаш мүсіндер", instruments: "Музыкалық аспаптар", trees: "Жаңажылдық шыршалар" };
 const STYLES     = { scandi: "Скандинавиялық", minimal: "Минимализм", classic: "Классика", rustic: "Рустик", loft: "Лофт" };
 const MATERIALS  = { oak: "Емен", walnut: "Жаңғақ", pine: "Қарағай", ldsp: "ЛДСП", linden: "Липа", mahogany: "Қызыл ағаш", spruce: "Шырша", maple: "Үйеңкі" };
 
@@ -36,6 +41,7 @@ const PAGES = [
   { title: "Басты бет",        url: "index.html",   text: "жиһаз өндірісі Орал жеке тапсырыс" },
   { title: "Каталог",          url: "catalog.html", text: "диван төсек шкаф үстел орындық сөре комод мүсін домбыра гитара аспап каталог баға" },
   { title: "Аспаптар шеберханасы", url: "index.html#instruments", text: "домбыра гитара қобыз шертер жетіген жөндеу баптау перде жеке аспап" },
+  { title: "Жаңажылдық шыршалар", url: "catalog.html?cat=trees", text: "жаңа жыл шырша ёлка елка тірі шырша декор" },
   { title: "Жеке тапсырыс",    url: "custom.html",  text: "калькулятор өлшем материал баға есептеу тапсырыс" },
   { title: "Біз туралы",       url: "about.html",   text: "компания цех тарих шеберлер сапа кепілдік" },
   { title: "Байланыс",         url: "contact.html", text: "телефон мекенжай хабарлама кері байланыс" }

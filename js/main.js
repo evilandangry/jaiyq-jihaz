@@ -211,3 +211,83 @@ document.addEventListener("DOMContentLoaded", () => {
   }).observe(g, { childList: true }));
   grids.forEach(g => g.querySelectorAll(".card").forEach(c => { c.classList.add("reveal"); io.observe(c); }));
 });
+
+// ===== Жаңа жылдық безендіру: гирлянда, ойыншықтар, қар =====
+document.addEventListener("DOMContentLoaded", () => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 1. Тақырыпша астындағы гирлянда
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const g = document.createElement("div");
+    g.className = "garland";
+    g.setAttribute("aria-hidden", "true");
+    const colors = ["#E8B04A", "#C8453A", "#5E9A6B", "#F3E6CF"];
+    const n = Math.max(14, Math.round(window.innerWidth / 46));
+    for (let i = 0; i < n; i++) {
+      const b = document.createElement("i");
+      const x = (i + 0.5) / n;
+      b.style.left = (x * 100) + "%";
+      // сымның салбырап тұруы — синус бойынша
+      b.style.top = (2 + Math.abs(Math.sin(x * Math.PI * 6)) * 9) + "px";
+      b.style.setProperty("--c", colors[i % colors.length]);
+      b.style.animationDelay = (i % 4) * 0.45 + "s";
+      g.appendChild(b);
+    }
+    header.appendChild(g);
+  }
+
+  // 2. Ілулі шырша ойыншықтары (hero мен бет тақырыбында)
+  const bauble = (left, len, color, delay) =>
+    `<span class="bauble" style="left:${left};--len:${len}px;--c:${color};animation-delay:${delay}s"><i></i></span>`;
+  const heroMedia = document.querySelector(".hero-media");
+  if (heroMedia) heroMedia.insertAdjacentHTML("beforeend",
+    bauble("12%", 34, "#C8453A", 0) + bauble("30%", 58, "#E8B04A", .6) + bauble("82%", 26, "#5E9A6B", 1.1));
+  document.querySelectorAll(".page-head").forEach(h => h.insertAdjacentHTML("beforeend",
+    bauble("72%", 40, "#C8453A", .3) + bauble("84%", 70, "#E8B04A", .9) + bauble("93%", 30, "#5E9A6B", 0)));
+
+  // 3. Қардың қалпағы — жүгірткі жол мен төменгі бөлімнің үстінде
+  document.querySelectorAll(".marquee, .site-footer").forEach(el => {
+    const cap = document.createElement("div");
+    cap.className = "snowcap";
+    cap.setAttribute("aria-hidden", "true");
+    el.appendChild(cap);
+  });
+
+  // 4. Жауып тұрған қар (canvas). Батырмамен өшіруге болады, таңдау сақталады
+  const btn = document.getElementById("snowBtn");
+  let on = Store.get("snow", !reduce);
+  let canvas, ctx, flakes = [], raf;
+  function start() {
+    canvas = document.createElement("canvas");
+    canvas.className = "snowfall";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+    ctx = canvas.getContext("2d");
+    const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+    resize(); addEventListener("resize", resize);
+    const count = Math.min(90, Math.round(innerWidth / 16));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+      r: Math.random() * 2.2 + .8, s: Math.random() * .6 + .3, d: Math.random() * Math.PI * 2
+    }));
+    const tick = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255, 255, 255, .85)";
+      flakes.forEach(f => {
+        f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .35;
+        if (f.y > canvas.height + 4) { f.y = -4; f.x = Math.random() * canvas.width; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      });
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+  function stop() { cancelAnimationFrame(raf); if (canvas) canvas.remove(); canvas = null; }
+  function apply() {
+    on ? start() : stop();
+    if (btn) { btn.setAttribute("aria-pressed", on); btn.classList.toggle("off", !on); }
+  }
+  if (btn) btn.addEventListener("click", () => { on = !on; Store.set("snow", on); if (!on) stop(); apply(); });
+  apply();
+});

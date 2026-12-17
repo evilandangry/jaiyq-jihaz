@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="card-meta"><span class="tag">${CATEGORIES[p.category]}</span><span class="tag">${MATERIALS[p.material]}</span></div>
           <h2 id="mTitle">${escapeHTML(p.name)}</h2>
           <p>${escapeHTML(p.desc)}</p>
-          <p class="hint">Дайындау мерзімі: ${{ instruments: "1–3 ай", carving: "1–2 апта" }[p.category] || "3–7 күн"} · Кепілдік: ${p.category === "carving" ? "—" : "3 жыл"}</p>
+          <p class="hint">Дайындау мерзімі: ${{ instruments: "1–3 ай", carving: "1–2 апта", trees: "бүгін немесе ертең жеткізіледі" }[p.category] || "3–7 күн"} · Кепілдік: ${["carving", "trees"].includes(p.category) ? "—" : "3 жыл"}</p>
           <p class="price">${formatPrice(p.price)}</p>
           <div class="field"><label for="qty">Саны</label><input id="qty" type="number" min="1" max="20" value="1"></div>
           <button class="btn" id="buyBtn">Тапсырыс беру</button>
